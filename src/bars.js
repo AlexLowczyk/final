@@ -59,7 +59,7 @@ function drawTop10(svg, top10, col1, col2) {
             .attr("y", function(d) { return y1(+d[col1]); })
             .attr("width", col2 === "----" ? x.bandwidth() * 2/2.5 : x.bandwidth()/2.5)
             .attr("height", function(d) { return height - margin.bottom - y1(+d[col1]); })
-            .attr("fill", "red") //TODO: replace with color palette
+            .attr("fill", "#9B87FF")
     if (col2 !== "----") {
         svg.selectAll("bar2")
             .data(top10)
@@ -69,14 +69,14 @@ function drawTop10(svg, top10, col1, col2) {
                 .attr("y", function(d) { return y2(+d[col2]); })
                 .attr("width", x.bandwidth()/2.5)
                 .attr("height", function(d) { return height - margin.bottom - y2(+d[col2]); })
-                .attr("fill", "blue");
+                .attr("fill", "#8E0066");
     }
 
     //Y axis titles
     svg.append("text")
         .attr("transform", "rotate(-90)")
         .attr("x", -height/2.3)
-        .attr("y", 10)
+        .attr("y", 15)
         .attr("text-anchor", "middle")
         .text(COLUMN_MAP[col1][0]);
     if (col2 !== "----") {

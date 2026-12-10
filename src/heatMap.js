@@ -3,7 +3,7 @@ import { COLUMN_MAP } from "./constants.js";
 import getColorScale from "./colorScale.js";
 
 //going to try defining margins before width this time unlike usual
-const margin = {top: 30, right: 30, bottom: 30, left: 110};
+const margin = {top: 10, right: 30, bottom: 50, left: 110};
 const width = 900 - margin.left - margin.right;
 const height = 500 - margin.top - margin.bottom;
 
@@ -20,11 +20,11 @@ export default function drawHeatMap() {
 
         //X-axis
         var x = d3.scaleBand()
-            .range([margin.left, width])
+            .range([margin.left, width + margin.left])
             .domain(attrs.map(a => COLUMN_MAP[a][0]))
             .padding(0.01);
         svg.append("g")
-            .attr("transform", "translate(0," + height + ")")
+            .attr("transform", "translate(0," + (height + margin.top) + ")")
             .call(d3.axisBottom(x))
             .selectAll("text")
                 .attr("transform", "rotate(-20)")
@@ -32,11 +32,11 @@ export default function drawHeatMap() {
 
         //Y-axis
         var y = d3.scaleBand()
-            .range([height - margin.bottom, margin.top])
+            .range([height + margin.top, margin.top])
             .domain(genres)
             .padding(0.01);
         svg.append("g")
-            .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+            .attr("transform", "translate(" + margin.left + ", 0)")
             .call(d3.axisLeft(y));
 
         //color scale
@@ -60,12 +60,12 @@ export default function drawHeatMap() {
             tooltip.style("opacity", 1)
         }
         var mousemove = function(event, d) {
-            var [x, y] = d3.pointer(event);
+            var [x, y] = d3.pointer(event, document.body);
 
             tooltip
                 .html(d.genre + " - " + COLUMN_MAP[d.attr][0] + "<br>Correlation: " + Math.round(d.correlation * 100)/100 + "<br>Average Value: " + Math.round(d.mean * 100)/100)
-                .style("left", (x+10) + "px")
-                .style("top", (y-5) + "px")
+                .style("left", (x + 20) + "px")
+                .style("top", (y + 20) + "px")
         }
         var mouseleave = function(event, d) {
             tooltip.style("opacity", 0)
@@ -83,7 +83,7 @@ export default function drawHeatMap() {
             .enter()
             .append("rect")
             .attr("x", d => x(COLUMN_MAP[d.attr][0]))
-            .attr("y", d => y(d.genre) + y.bandwidth() - 1.5)
+            .attr("y", d => y(d.genre))
             .attr("width", x.bandwidth())
             .attr("height", y.bandwidth())
             .attr("stroke", "black")
