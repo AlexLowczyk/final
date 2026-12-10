@@ -7,8 +7,9 @@ const margin = {top: 10, right: 30, bottom: 50, left: 110};
 const width = 900 - margin.left - margin.right;
 const height = 500 - margin.top - margin.bottom;
 
-export default function drawHeatMap() {
-    d3.json("../data/correlations.json").then((data) => {
+export default function drawHeatMap(isGenre) {
+    d3.json(isGenre ? "../data/correlations.json" : "../data/tagcorrelations.json").then((data) => {
+        Array.from(document.getElementsByClassName("heat")).map(c => c.remove())
         const svg = d3.create("svg")
                 .attr("width", width + margin.left + margin.right)
                 .attr("height", height + margin.top + margin.bottom)
@@ -40,7 +41,9 @@ export default function drawHeatMap() {
             .call(d3.axisLeft(y));
 
         //color scale
-        var myColor = getColorScale(180, 180, 0, 0.45);
+        const colorSlider1 = d3.select("#colorSlider1");
+        const colorSlider2 = d3.select("#colorSlider2");
+        var myColor = getColorScale(+colorSlider2.node().value, +colorSlider1.node().value, 0, 0.45);
 
         // tooltip creation! modified from: https://d3-graph-gallery.com/graph/heatmap_tooltip.html
         var tooltip = d3.select("body")
@@ -93,8 +96,6 @@ export default function drawHeatMap() {
             .on("mousemove", mousemove)
             .on("mouseleave", mouseleave);
 
-        const colorSlider1 = d3.select("#colorSlider1");
-        const colorSlider2 = d3.select("#colorSlider2");
         d3.select("#colorSlider1").on("input", function() {
             const val = +this.value; 
             
@@ -124,4 +125,8 @@ export default function drawHeatMap() {
     })
 }
 
-drawHeatMap();
+drawHeatMap(true);
+
+document.getElementById("heatSelect").addEventListener("change", e => {
+    drawHeatMap(e.target.value === "genre");
+});
