@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Final</title>
+</head>
+<body>
+    <div id="container">
+        <label for="XAxis">X Axis: </label>
+        <select id="XAxis"></select>
+        <label for="YAxis">Y Axis: </label>
+        <select id="YAxis"></select>
+        <label for="SizeMap">Size Map: </label>
+        <select id="SizeMap"></select>
+         <label for="ColorMapScatter">Color Map: </label>
+        <select id="ColorMapScatter"></select>
+        <div id="colorcontainer"></div>
+        <label for="colorSlider1" id="colorSlider1Label">Left Hue:</label>
+        <input type="range" id="colorSlider1" min="0" max="359" step="1">
+        <span id="slider1Value">180</span>
+        <label for="colorSlider2" id="colorSlider2Label">Right Hue:</label>
+        <input type="range" id="colorSlider2" min="0" max="359" step="1">
+        <span id="slider2Value">180</span>
+        <div id="scriptcontainer">
+            <script type="module" src="scatterplot.js" id="script"></script>
+        </div>
+    </div>
+</body>
