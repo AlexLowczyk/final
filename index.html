@@ -24,15 +24,37 @@
     <!-- BAR CHART SECTION -->
     <section>
       <h2>Bar chart</h2>
-      <p>Soon</p>
-      <div id="bars" class="chart"></div>
+      <div id="barcontainer">
+        <label for="col1">Left bar: </label>
+        <select id="col1"></select>
+        <label for="col2">Right bar: </label>
+        <select id="col2"></select>
+        <div id="barscriptcontainer">
+            <script type="module" src="../src/charts/bars.js" id="script"></script>
+        </div>
+      </div>
     </section>
 
     <!-- HEATMAP SECTION -->
     <section>
       <h2>Heatmap</h2>
-      <p>Soon</p>
-      <div id="heatmap" class="chart"></div>
+      <div id="heatcontainer" style="display:flex; flex-direction: row; justify-content: space-between;">
+        <div id="leftSlider">
+            <label for="colorSlider1">Left Hue:</label>
+            <input type="range" id="colorSlider1" min="0" max="359" step="1">
+            <span id="slider1Value">180</span>
+        </div>
+        <div id="rightSlider">
+            <label for="colorSlider2">Right Hue:</label>
+            <input type="range" id="colorSlider2" min="0" max="359" step="1">
+            <span id="slider2Value">180</span>
+        </div>
+      </div>
+      <div id="heatscriptcontainer">
+          <div id="colorcontainer"></div>
+          <div id="heatmapcontainer"></div>
+          <script type="module" src="../src/charts/heatmap.js" id="script"></script>
+      </div>
     </section>
 
     <!-- SCATTERPLOT SECTION -->

@@ -1,12 +1,12 @@
 import { loadGames } from "./data.js";
 import { setUpSearch } from "./search.js";
-import { drawBars } from "./charts/bars.js";
-import { drawHeatmap } from "./charts/heatmap.js";
+//import { drawBars } from "./charts/bars.js";
+//import { drawHeatmap } from "./charts/heatmap.js";
 import { drawScatter } from "./charts/scatter.js";
 
 const charts = {
-  "#bars": drawBars,
-  "#heatmap": drawHeatmap,
+  //"#bars": drawBars,
+  //"#heatmap": drawHeatmap,
   "#scatter": drawScatter,
 };
 

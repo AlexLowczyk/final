@@ -181,3 +181,20 @@ label[for="search"] {
 #search-results a:focus {
   background: #f5f7f9;
 }
+
+#heatcontainer {
+    width: 600px;
+    margin-left: 150px;
+}
+
+#heatscriptcontainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#leftSlider, #rightSlider {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}

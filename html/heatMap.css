@@ -1,22 +1,16 @@
-#container {
+#heatcontainer {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     justify-self: center;
     width: 600px;
     margin-left: 150px;
-    font-family: Arial;
 }
 
-#scriptcontainer {
+#heatscriptcontainer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: Arial;
-}
-
-.tooltip {
-    font-family: Arial;
 }
 
 #leftSlider, #rightSlider {
