@@ -60,14 +60,45 @@
     <!-- SCATTERPLOT SECTION -->
     <section>
       <h2>Scatterplot</h2>
-      <p>Soon</p>
-      <div id="scatter" class="chart"></div>
+       <div id="scattercontainer" style="display:flex; flex-direction: row; justify-content: space-between;">
+        <div id="leftScatterSlider">
+            <label for="scatterColorSlider1" id="scatterColorSlide1Label">Left Hue:</label>
+            <input type="range" id="scatterColorSlider1" min="0" max="359" step="1">
+            <span id="scatterslider1Value">180</span>
+        </div>
+        <div id="rightScatterSlider">
+            <label for="scatterColorSlider2" id="scatterColorSlide2Label">Right Hue:</label>
+            <input type="range" id="scatterColorSlider2" min="0" max="359" step="1">
+            <span id="scatterslider2Value">180</span>
+        </div>
+      </div>
+      <div id="scatterscriptcontainer">
+        <label for="XAxis">X Axis: </label>
+        <select id="XAxis"></select>
+        <label for="YAxis">Y Axis: </label>
+        <select id="YAxis"></select>
+        <label for="SizeMap">Size Map: </label>
+        <select id="SizeMap"></select>
+         <label for="ColorMapScatter">Color Map: </label>
+        <select id="ColorMapScatter"></select>
+          <div id="colorscattercontainer"></div>
+          <div id="scattermapcontainer"></div>
+          <script type="module" src="../src/charts/scatterplot.js" id="script"></script>
+      </div>
     </section>
 
     <!-- SCREENCAST SECTION -->
     <section>
-      <h2>Screencast</h2>
-      <p>Soon</p>
+      <h2>Pass Sonar</h2>
+      <div id="passsonarcontainer">
+        <label for="Value">Value: </label>
+        <select id="Value"></select>
+        <label for="Color Map">Color Map: </label>
+        <select id="ColorMap"></select>
+        <div id="passsonarscriptcontainer">
+            <script type="module" src="../src/charts/passsonar.js" id="script"></script>
+        </div>
+      </div>
     </section>
   </main>
 

@@ -12,7 +12,7 @@ body {
 
 main {
   margin: 0 auto;
-  max-width: 50em;
+  max-width: 60em;
   padding: 4em 1em;
 }
 
@@ -186,6 +186,11 @@ label[for="search"] {
     width: 600px;
     margin-left: 150px;
 }
+#scattercontainer {
+    width: 700px;
+    margin-left: 150px;
+}
+
 
 #heatscriptcontainer {
     display: flex;
