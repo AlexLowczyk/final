@@ -2,7 +2,7 @@
  import { COLUMNS, COLUMN_MAP } from "../constants.js";
  import getColorScale, {colorScatter} from "../colorScale.js";
  async function getData(xAxis, yAxis, sizeMap, colorMap){
-      const response = await d3.csv("../../data/games.csv")
+      const response = await d3.csv("../../data/games_clean.csv")
       const data = response.map(d => ({
         "Name": d["name"],
         [xAxis]: +d[xAxis],
