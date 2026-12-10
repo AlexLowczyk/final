@@ -159,6 +159,12 @@
           <div id="scattermapcontainer"></div>
           <script type="module" src="../src/charts/scatterplot.js" id="script"></script>
       </div>
+      <p>This scatterplot represents the top 100 reviewed games on Steam and how different attributes of the games relate and correlate to each other. There is a customizable Xaxis, Yaxis that can take any quantifiable data within the dataset and compare it.There is also a optional customizable Size Map and Color Map to experiment with how much different variables may seem to relate to each other visually. In addition we have a line that goes through the scatterplot that represents the correlation coefficient between the x axis and the y axis. The color map constain the same customizable color scale that the heatmap does. The graph contains interactivity through being able to zoom in and pan around the graph and more details can be obtained about certain plot points such as Genre, Name etc by hoving over it. By default it compares Metacritic Score vs Median Playtime with no size mapping or color mapping. These do not have a very high correlation only .15 which represents the fact that Rating Platforms like Metacritic doesn't really relate to how much someone will play a game. Some other interesting customization options are: </p>
+    <ul>
+      <li>Positive Reviews vs Peak CCU (This had a pretty high correlation of .82 showing that games that have more positive reviews tend to have higher peak concurrent users)</li>
+      <li>USD Price vs Mid Owners Estimate (This had a relatively low correlation of -.27 representing the fact that higher priced games only slightly tend to have a lower middle estimate of owners)</li>
+      <li>As mentioned in the Heat Map App ID and release year (This had a pretty high correlation of .77 representing that App ID tends to increase with the release year)</li>
+    </ul>
     </section>
 
     <!-- SCREENCAST SECTION -->
@@ -173,6 +179,14 @@
             <script type="module" src="../src/charts/passsonar.js" id="script"></script>
         </div>
       </div>
+      <p>
+        This pass sonar chart represents the top 100 most reviewed games on steam. On default the pass sonar chart represents the positive ratio with a further out arc on the circle representing a higher positive ratio colored to the primary genre of a game. This is a quick and interesting way to compare the positive ratios of different games with their different genres. Some interesting ideas are the fact that less represented genres such as Indie, Casual etc tend to have a consistent top positive ration in the top 100 games. Meanwhile actions games which are more heavily represented in this sonar chart tend to have a higher variation in their positive ratios. The value is customizable to any quantifiable data within the dataset while the color map is customizable to any categorical data in the dataset. Some other interesting comparisons include:
+      </p>
+      <ul>
+        <li>Median Playtime across Free/Not Free Games (shows that free games either have a very high median playtime or a very low one while not free games tend to have a greater variation)</li>
+        <li>USD Price across Primary Genre (shows how more well known genres such as action are more comfortable with higher prices while less common genres tend to price their game more conservatively)</li>
+        <li>Mid Owner's Estimate across being available to Macbook (shows that despite the fact that by having it available on Macbook therefore having it be open to more people it doesn't really change how many people own the game) </li>
+      </ul>
     </section>
   </main>
 
