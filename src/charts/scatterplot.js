@@ -108,6 +108,12 @@ ColorMapSelect.addEventListener("change", async function() {
 
     function buildVisualization(data, xValue, yValue, sizeMapValue, colorMapValue){
     console.log("d3 version", d3.version); // test that d3 loaded
+    if(xValue == "metacritic"){
+      data = data.filter(d => d[xValue] !== 0);
+    }
+    if(yValue == "metacritic"){
+      data = data.filter(d => d[yValue] !== 0);
+    }
         data = data.filter(d => !isNaN(d[xValue]) && !isNaN(d[yValue]))
       .slice(0, 100)
    const xs = data.map(d => d[xValue]);
