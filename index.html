@@ -8,7 +8,7 @@
 </head>
 <body>
   <header>
-    <h1>Research Question here maybe?</h1>
+    <h1>What makes a video game successful on Steam?</h1>
     <p>An interactive look at the top 10,000 game on Steam (as of December 7th, 2026).</p>
   </header>
 
@@ -32,6 +32,19 @@
         <div id="barscriptcontainer">
             <script type="module" src="../src/charts/bars.js" id="script"></script>
         </div>
+        <p>
+          This bar chart shows the top 10 most reviewed games on Steam. By default, it compares total reviews vs. negative reviews.
+          This shows pretty effectively that there is quite a bit of variation in ratio of negative reviews even in the top games,
+          as games like PUBG: Battlegrounds has a high proportion of total reviews but a much higher proportion of negative reviews.
+          Although this was the most effective comparison, other attributes of the top 10 games can also be explored, even ones which
+          should have no correlation such as App ID. Some other suggested comparisons: 
+          <ul>
+            <li>Total Reviews vs. Owners Estimate (shows which
+            games are estimated as less/more popular despite having a different proportion of total reviews)</li>
+            <li>Positive Reviews vs. Positive Ratio (shows if more popular games would also be rated more positively)</li>
+            <li>Peak CCU (CCU = Concurrent Users) vs. Median Playtime (Hours) (shows if games played more would also have more playing at a time)</li>
+          </ul>
+        </p>
       </div>
     </section>
 
@@ -60,6 +73,50 @@
           <div id="heatmapcontainer"></div>
           <script type="module" src="../src/charts/heatmap.js" id="script"></script>
       </div>
+      <p>
+        This heatmap shows the correlation coefficient to see how much the genre (or tag) of a video game influences different
+        attributes. The color shows the absolute value of correlation coefficient in order to show strength of correlation,
+        whether positive or negative. This color scale is designed to be a pleasing and easily differentiable color scale,
+        being a single hue and ordered in luminance from highest to lowest. In addition, the highest chroma is at the center
+        of the color scale to differentiate colors which would otherwise be hard to distinguish. This color scale can be
+        customized further, as the user can select two hues on opposite ends of the scale. The luminance and chroma scale
+        will be consistent to ensure no color scale is too far off, but if the user picks hues too far apart then they will
+        essentially have created a rainbow color scale, which is not ideal.
+        <br>
+        <br>
+        <b>Genre Correlations:</b>
+        No genre correlations here are especially strong, as the max was -0.45. Out of the present correlations, the strongest:
+          <ul>
+            <li>Free To Play: lower price. Very obvious, correlation -0.45.</li>
+            <li>Casual: lower price, -0.25. Indie: lower price, -0.27. Makes sense, as Indie games and Casual games don't tend to release at $60-70.</li>
+            <li>Indie: lower age requirement, -0.28. Not totally expected, but Indie developers don't have a responsibility to report to the ESRB for age verification.</li>
+            <li>Massively Multiplayer: lower Positive Ratio, -0.21.</li>
+            <li>Indie: higher Positive Ratio, 0.16.</li>
+            <li>Action & Free To Play: higher Owners Estimate, 0.07.</li>
+          </ul>
+        This indicates that to make a successful game, in order to get owners the game should be Action or Free To Play, and in order
+        to get positive reviews it should be Indie and not Massively Multiplayer. However, these correlations are still fairly weak, 
+        so how successful a game is does not exclusively depend on the genre.
+        <br>
+        <br>
+        <b>Tag Correlations:</b>
+        The correlations between tag and the other attributes were even weaker, with the strongest correlations being:
+          <ul>
+            <li>Singleplayer: lower release date, -0.36</li>
+            <li>Multiplayer: lower positive ratio, -0.20</li>
+            <li>2D, Story Rich: higher positive ratio, 0.14</li>
+            <li>Multiplayer: higher owners estimate, 0.13</li>
+          </ul>
+        All of the top 12 tags have negative
+        correlations with release date and App ID, which may seem odd at first because these are very unrelated attributes. However,
+        App ID tends to increase with later release dates (as shown effectively by our scatterplot with correlation 0.76!). This
+        explains the App ID correlation, but not the release date one. Our hypothesis for this is that tags are user-generated, so
+        newer games may not have as many tags or may have more specific tags. 
+        <br>For the Multiplayer correlations, it might mean that
+        although they are less well received, the
+        amount of sales would be higher, so it could be a good idea to develop for multiplayer. Again, these correlations are very
+        weak, so it does not exclusively mean success depends on tag or genre.
+      </p>
     </section>
 
     <!-- SCATTERPLOT SECTION -->
