@@ -29,7 +29,7 @@ COLUMNS.forEach(c => { //add all options to the color map selectors
     }
 );
 
-var ValueSelectLast = "median_playtime_hrs";
+var ValueSelectLast = "positive_ratio";
 var ColorMapSelectLast = "primary_genre";
 ValueSelect.value = ValueSelectLast;
 ColorMapSelect.value = ColorMapSelectLast;
@@ -67,10 +67,10 @@ ColorMapSelect.addEventListener("change", async function() {
     const angleStep = (2 * Math.PI) / data.length;
     const outerRadius = d3.scaleLinear()
       .domain([0,d3.max(data, d => d[distance])])
-      .range([150, 400]);
+      .range([150, 350]);
     const colorScale = d3.scaleOrdinal()
       .domain(data.map(d => d[colorMap]))
-      .range(["#9B87FF", "#FDE3FF", "#8E0066", "#FC00A6","#F98900","#84FF50", "#005D46","#00BCAD","#4500E9"])
+      .range(["#9B87FF", "#4500E9", "#8E0066", "#FC00A6","#F98900","#84FF50", "#005D46","#00BCAD"])
         svgsonar.append("defs")
           .append("clipPath")
           .attr("id", "clip")
@@ -113,18 +113,18 @@ ColorMapSelect.addEventListener("change", async function() {
       });
       console.log(colorMap)
       console.log(distance);
-      svgsonar.append("rect").attr("x", 800).attr("y", 275).attr("width", 150).attr("stroke", "black").attr("fill", "white").attr("id", "legend");
+      svgsonar.append("rect").attr("x", 900).attr("y", 275).attr("width", 150).attr("stroke", "black").attr("fill", "white").attr("id", "legend");
       {colorMap=="primary_genre"? svgsonar.selectAll("rect").attr("height", 200) : svgsonar.selectAll("rect").attr("height", 50)}
         d3.range(colorScale.domain().length).forEach((index) => {
         svgsonar.append("circle")
           .attr("r", 8)
           .attr("stroke", "black")
           .attr("fill", colorScale(colorScale.domain()[index]))
-          .attr("transform", `translate(825, ${290 + index * 25})`)
+          .attr("transform", `translate(925, ${290 + index * 25})`)
           .attr("id", "1egend");
         svgsonar.append("text")
           .text(colorScale.domain()[index])
-          .attr("x", 840)
+          .attr("x", 940)
           .attr("y", 290 + index * 25)
           .attr("dominant-baseline", "middle")
           .attr("font-size", "16px")

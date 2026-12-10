@@ -108,6 +108,12 @@ ColorMapSelect.addEventListener("change", async function() {
 
     function buildVisualization(data, xValue, yValue, sizeMapValue, colorMapValue){
     console.log("d3 version", d3.version); // test that d3 loaded
+    if(xValue == "metacritic"){
+      data = data.filter(d => d[xValue] !== 0);
+    }
+    if(yValue == "metacritic"){
+      data = data.filter(d => d[yValue] !== 0);
+    }
         data = data.filter(d => !isNaN(d[xValue]) && !isNaN(d[yValue]))
       .slice(0, 100)
    const xs = data.map(d => d[xValue]);
@@ -138,9 +144,9 @@ ColorMapSelect.addEventListener("change", async function() {
     const xMax = xScale.invert(840);
     const y1 = slope * xMin + intercept;
     const y2 = slope * xMax + intercept;
-    svg.append("text").text(xValue).attr("x", 325).attr("y", 675).attr("text-anchor", "middle").attr("dominant-baseline", "middle").attr("font-size", "20px").attr("font-family", "Helvetica")
-    svg.append("text").text(yValue).attr("x", 10).attr("y", 300).attr("text-anchor", "middle").attr("dominant-baseline", "middle").attr("font-size", "20px").attr("font-family", "Helvetica").attr("transform", "rotate(-90, 10, 300)")
-    svg.append("text").text(xValue + " vs " + yValue).attr("x", 450).attr("y", 30).attr("text-anchor", "middle").attr("dominant-baseline", "middle").attr("font-size", "40px").attr("font-family", "Helvetica")
+    svg.append("text").text(COLUMN_MAP[xValue][0]).attr("x", 325).attr("y", 675).attr("text-anchor", "middle").attr("dominant-baseline", "middle").attr("font-size", "20px").attr("font-family", "Helvetica")
+    svg.append("text").text(COLUMN_MAP[yValue][0]).attr("x", 10).attr("y", 300).attr("text-anchor", "middle").attr("dominant-baseline", "middle").attr("font-size", "20px").attr("font-family", "Helvetica").attr("transform", "rotate(-90, 10, 300)")
+    svg.append("text").text(COLUMN_MAP[xValue][0] + " vs " + COLUMN_MAP[yValue][0]).attr("x", 470).attr("y", 30).attr("text-anchor", "middle").attr("dominant-baseline", "middle").attr("font-size", "38px").attr("font-family", "Helvetica")
     g.append("line")
       .attr("x1", xScale(xMin))
       .attr("class", "trend-line")

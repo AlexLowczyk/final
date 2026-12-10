@@ -106,7 +106,8 @@ var col1Last = "total_reviews";
 col1Select.value = col1Last;
 col2Select.getElementsByClassName(col1Last)[0].hidden = true;
 var col2Last = "negative_reviews";
-col2Select.value = "negative_reviews";
+col2Select.value = col2Last;
+col1Select.getElementsByClassName(col2Last)[0].hidden = true;
 
 //add event listeners to choose which column the chart is drawn on
 col1Select.addEventListener("change", function() {
@@ -129,4 +130,4 @@ col2Select.addEventListener("change", function() {
 });
 
 //draw the initial chart
-drawBars("total_reviews", "negative_reviews");
+drawBars(col1Last, col2Last);
