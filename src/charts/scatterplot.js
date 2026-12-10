@@ -1,8 +1,8 @@
  import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
- import { COLUMNS, COLUMN_MAP } from "./constants.js";
- import getColorScale from "./colorScale.js";
+ import { COLUMNS, COLUMN_MAP } from "../constants.js";
+ import getColorScale, {colorScatter} from "../colorScale.js";
  async function getData(xAxis, yAxis, sizeMap, colorMap){
-      const response = await d3.csv("steamgames.csv")
+      const response = await d3.csv("../../data/games.csv")
       const data = response.map(d => ({
         "Name": d["name"],
         [xAxis]: +d[xAxis],
@@ -59,6 +59,7 @@ XAxisSelect.addEventListener("change", async function() {
     ColorMapSelect.getElementsByClassName(this.value)[0].hidden = true;
 
     XAxisLast = this.value;
+    console.log("ColorMapSelect value", ColorMapSelect.value);
     buildVisualization(await getData(this.value, YAxisSelect.value, SizeMapSelect.value,ColorMapSelect.value), this.value, YAxisSelect.value, SizeMapSelect.value, ColorMapSelect.value);
 });
 YAxisSelect.addEventListener("change", async function() {
@@ -68,6 +69,7 @@ YAxisSelect.addEventListener("change", async function() {
     SizeMapSelect.getElementsByClassName(this.value)[0].hidden = true;
     SizeMapSelect.getElementsByClassName(YAxisLast)[0].hidden = false;
     YAxisLast = this.value;
+    console.log("ColorMapSelect value", ColorMapSelect.value);
     buildVisualization(await getData(XAxisSelect.value, this.value, SizeMapSelect.value, ColorMapSelect.value), XAxisSelect.value, this.value, SizeMapSelect.value, ColorMapSelect.value);
 });
 SizeMapSelect.addEventListener("change", async function() {
@@ -83,6 +85,7 @@ SizeMapSelect.addEventListener("change", async function() {
         ColorMapSelect.getElementsByClassName(SizeMapLast)[0].hidden = false;
     }
     SizeMapLast = this.value;
+    console.log("ColorMapSelect value", ColorMapSelect.value);
     buildVisualization(await getData(XAxisSelect.value, YAxisSelect.value, this.value, ColorMapSelect.value), XAxisSelect.value, YAxisSelect.value, this.value, ColorMapSelect.value);
 });
 ColorMapSelect.addEventListener("change", async function() {
@@ -98,6 +101,7 @@ ColorMapSelect.addEventListener("change", async function() {
         SizeMapSelect.getElementsByClassName(ColorMapLast)[0].hidden = false;
     }
     ColorMapLast = this.value;
+    console.log("ColorMapSelect value", this.value);
     buildVisualization(await getData(XAxisSelect.value, YAxisSelect.value, SizeMapSelect.value, this.value), XAxisSelect.value, YAxisSelect.value, SizeMapSelect.value, this.value);
 });
 
@@ -117,8 +121,13 @@ ColorMapSelect.addEventListener("change", async function() {
     const intercept = yMean - slope * xMean;
     const denominator = Math.sqrt(d3.sum(xs.map(x => Math.pow(x - xMean, 2))) * d3.sum(ys.map(y => Math.pow(y - yMean, 2))));
     const correlation = numerator / denominator;
-    var myColor = colorMapValue != "----" ? getColorScale(180,180,d3.min(data, d => d[colorMapValue]), d3.max(data, d => d[colorMapValue]), colorMapValue) : null;
-    const svg = d3.create("svg").attr("width", 900).attr("height", 1000).attr("class", "chart");
+    const colorSlider1Value = +document.getElementById("scatterColorSlider1")?.value;
+    console.log("colorSlider1Value", colorSlider1Value);
+    const colorSlider2Value = +document.getElementById("scatterColorSlider2")?.value;
+    console.log("colorSlider2Value", colorSlider2Value);
+    var myColor = colorMapValue != "----" ? colorScatter(colorSlider2Value, colorSlider1Value, d3.min(data, d => d[colorMapValue]), d3.max(data, d => d[colorMapValue]), colorMapValue) : null;
+    const container = document.getElementById("scattermapcontainer");
+    const svg = d3.create("svg").attr("width", 850).attr("height", 700).attr("class", "chart");
     console.log("data", data);
     const g = svg.append("g");
     const xScale = d3.scaleLinear().domain(d3.extent(data, d => d[xValue])).range([60,840]);
@@ -220,34 +229,34 @@ ColorMapSelect.addEventListener("change", async function() {
       console.log(colorMapValue);
       console.log(sizeMapValue)
       if(colorMapValue != "----") {
-         d3.select("#colorSlider1").style("visibility", "visible");
-        d3.select("#colorSlider2").style("visibility", "visible");
-        d3.select("#slider1Value").style("visibility", "visible");
-        d3.select("#slider2Value").style("visibility", "visible");
-        d3.select("#colorSlider1Label").style("visibility", "visible");
-        d3.select("#colorSlider2Label").style("visibility", "visible");
-       const colorSlider1 = d3.select("#colorSlider1");
-        const colorSlider2 = d3.select("#colorSlider2");
-        d3.select("#colorSlider1").on("input", function() {
+         d3.select("#scatterColorSlider1").style("visibility", "visible");
+        d3.select("#scatterColorSlider2").style("visibility", "visible");
+        d3.select("#scatterslider1Value").style("visibility", "visible");
+        d3.select("#scatterslider2Value").style("visibility", "visible");
+        d3.select("#scatterColorSlide1Label").style("visibility", "visible");
+        d3.select("#scatterColorSlide2Label").style("visibility", "visible");
+       const colorSlider1 = d3.select("#scatterColorSlider1");
+        const colorSlider2 = d3.select("#scatterColorSlider2");
+        d3.select("#scatterColorSlider1").on("input", function() {
             const val = +this.value; 
             
             // change text
-            d3.select("#slider1Value").text(val);
+            d3.select("#scatterslider1Value").text(val);
 
             // new color scale
-            myColor = getColorScale(+colorSlider2.node().value, val, d3.min(data, d => d[colorMapValue]), d3.max(data, d => d[colorMapValue]), colorMapValue);
+            myColor = colorScatter(+colorSlider2.node().value, val, d3.min(data, d => d[colorMapValue]), d3.max(data, d => d[colorMapValue]), colorMapValue);
 
             //update chart
             svg.selectAll("circle").style("fill", d => myColor(Math.abs(d[colorMapValue])));
         });
-        d3.select("#colorSlider2").on("input", function() {
+        d3.select("#scatterColorSlider2").on("input", function() {
             const val = +this.value; 
             
             // change text
-            d3.select("#slider2Value").text(val);
+            d3.select("#scatterslider2Value").text(val);
 
             // new color scale
-            myColor = getColorScale(val, +colorSlider1.node().value, d3.min(data, d => d[colorMapValue]), d3.max(data, d => d[colorMapValue]), colorMapValue);
+            myColor = colorScatter(val, +colorSlider1.node().value, d3.min(data, d => d[colorMapValue]), d3.max(data, d => d[colorMapValue]), colorMapValue);
 
             //update chart
             svg.selectAll("circle").style("fill", d => myColor(Math.abs(d[colorMapValue])));
@@ -255,12 +264,12 @@ ColorMapSelect.addEventListener("change", async function() {
         });
       }
       else{
-        d3.select("#colorSlider1").style("visibility", "hidden");
-        d3.select("#colorSlider2").style("visibility", "hidden");
-        d3.select("#slider1Value").style("visibility", "hidden");
-        d3.select("#slider2Value").style("visibility", "hidden");
-        d3.select("#colorSlider1Label").style("visibility", "hidden");
-        d3.select("#colorSlider2Label").style("visibility", "hidden");
+        d3.select("#scatterColorSlider1").style("visibility", "hidden");
+        d3.select("#scatterColorSlider2").style("visibility", "hidden");
+        d3.select("#scatterslider1Value").style("visibility", "hidden");
+        d3.select("#scatterslider2Value").style("visibility", "hidden");
+        d3.select("#scatterColorSlide1Label").style("visibility", "hidden");
+        d3.select("#scatterColorSlide2Label").style("visibility", "hidden");
       }
     container.append(svg.node());
     }

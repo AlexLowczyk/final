@@ -1,5 +1,5 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
- import { COLUMNS, COLUMN_MAP, CATEGORICAL_MAP } from "./constants.js";
+ import { COLUMNS, COLUMN_MAP, CATEGORICAL_MAP } from "../constants.js";
  async function getData(distance, colorMap){
       const response = await d3.csv("steamgames.csv")
       const data = response.map(d => ({
@@ -45,6 +45,7 @@ ColorMapSelect.addEventListener("change", async function() {
 });
 //initial values of column selectors
     function buildVisualization(data, distance, colorMap){
+      const container = document.getElementById("passsonarcontainer");
          const svgsonar = d3.create("svg").attr("width", 1100).attr("height", 1000).attr("class", "sonarchart");
         console.log("data", data);
         data = data.filter(d => !isNaN(d[distance]))
