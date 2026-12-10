@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS4804 - Final Project</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Research Question here maybe?</h1>
+    <p>An interactive look at the top 10,000 game on Steam (as of December 7th, 2026).</p>
+  </header>
+
+  <main>
+    <!-- SEARCH SECTION -->
+    <section>
+      <label for="search">Find a game</label>
+      <input id="search" type="search" placeholder="Type a game's name" autocomplete="off">
+      <ul id="search-results"></ul>
+      <p id="search-message" role="status"></p>
+    </section>
+
+    <!-- BAR CHART SECTION -->
+    <section>
+      <h2>Bar chart</h2>
+      <p>Soon</p>
+      <div id="bars" class="chart"></div>
+    </section>
+
+    <!-- HEATMAP SECTION -->
+    <section>
+      <h2>Heatmap</h2>
+      <p>Soon</p>
+      <div id="heatmap" class="chart"></div>
+    </section>
+
+    <!-- SCATTERPLOT SECTION -->
+    <section>
+      <h2>Scatterplot</h2>
+      <p>Soon</p>
+      <div id="scatter" class="chart"></div>
+    </section>
+
+    <!-- SCREENCAST SECTION -->
+    <section>
+      <h2>Screencast</h2>
+      <p>Soon</p>
+    </section>
+  </main>
+
+  <!-- LINK SECTION -->
+  <footer>
+    <p>
+      Important Links:
+      <a href="">Click to view Process Book</a>,
+      <a href="data/games_clean.csv">Click to download Cleaned Data</a>,
+      <a href="data/games.csv">Click to download Raw Data</a>
+    </p>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
