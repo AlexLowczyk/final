@@ -32,10 +32,10 @@ COLUMNS.forEach(c => { //add all options to the column selectors
 });
 
 //initial values of column selectors
-var XAxisLast = "median_playtime_hrs";
+var XAxisLast = "metacritic";
 XAxisSelect.value = XAxisLast;
 YAxisSelect.getElementsByClassName(XAxisLast)[0].hidden = true;
-var YAxisLast = "recommendations";
+var YAxisLast = "median_playtime_hrs";
 YAxisSelect.value = YAxisLast;
 XAxisSelect.getElementsByClassName(YAxisLast)[0].hidden = true;
 SizeMapSelect.innerHTML += `<option value="----" class="----">None</option>`;
