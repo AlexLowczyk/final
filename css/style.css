@@ -1,0 +1,183 @@
+/* styling based on my favorite website "Web Design in 4 minutes" by Jeremy Thomas https://jgthms.com/web-design-in-4-minutes/ */
+@import "https://fonts.googleapis.com/css?family=Roboto:300,400,500";
+
+body {
+  margin: 0;
+  background: white;
+  color: #566b78;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 50em;
+  padding: 4em 1em;
+}
+
+h1,
+h2,
+strong {
+  color: #333;
+  font-weight: 500;
+}
+
+h2 {
+  margin-top: 1em;
+  padding-top: 1em;
+}
+
+a {
+  color: #e81c4f;
+}
+
+img {
+  height: auto;
+  max-width: 100%;
+}
+
+code,
+pre {
+  background: #f5f7f9;
+  border-bottom: 1px solid #d8dee9;
+  color: #a7adba;
+}
+
+code {
+  padding: 2px 4px;
+  vertical-align: text-bottom;
+}
+
+pre {
+  border-left: 2px solid #69c;
+  overflow: auto;
+  padding: 1em;
+  white-space: pre-wrap;
+}
+
+header {
+  background-color: #263d36;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+  line-height: 1.2;
+  padding: 2em;
+  text-align: center;
+}
+
+header h1 {
+  color: white;
+  font-size: 2.5em;
+  font-weight: 300;
+  overflow-wrap: anywhere;
+}
+
+header a {
+  border: 1px solid #e81c4f;
+  border-radius: 290486px;
+  color: white;
+  display: inline-block;
+  font-size: 0.6em;
+  letter-spacing: 0.2em;
+  padding: 1em 2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: none 200ms ease-out;
+  transition-property: color, background;
+}
+
+header a:hover {
+  background: #e81c4f;
+  color: white;
+}
+
+footer {
+  margin-top: 4em;
+  padding: 0 1em;
+  text-align: center;
+}
+
+/* GAME PAGE & SEARCH BOX */
+
+#stats {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+}
+
+.stat {
+  border: 1px solid #d8dee9;
+  border-radius: 5px;
+  padding: 1em;
+  text-align: center;
+}
+
+.stat p {
+  margin: 0;
+}
+
+.stat .stat-value {
+  color: #e81c4f;
+  font-size: 1.5em;
+  font-weight: 500;
+}
+
+#details div {
+  border-bottom: 1px solid #d8dee9;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: 1fr 2fr;
+  padding: 0.5em 0;
+}
+
+#details dt {
+  color: #333;
+  font-weight: 500;
+}
+
+#details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+label[for="search"] {
+  color: #333;
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5em;
+}
+
+#search {
+  border: 1px solid #d8dee9;
+  border-radius: 5px;
+  box-sizing: border-box;
+  color: #333;
+  font: inherit;
+  padding: 0.75em 1em;
+  width: 100%;
+}
+
+#search:focus {
+  border-color: #e81c4f;
+  outline: 1px solid #e81c4f;
+}
+
+#search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#search-results a {
+  border-bottom: 1px solid #d8dee9;
+  display: block;
+  padding: 0.5em 1em;
+  text-decoration: none;
+}
+
+#search-results a:hover,
+#search-results a:focus {
+  background: #f5f7f9;
+}
