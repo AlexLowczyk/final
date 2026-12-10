@@ -44,6 +44,8 @@ export default function getColorScale(hue, hue2, min, max) {
     return getColor;
 }
 export function colorScatter(hue,hue2, min, max, colorMapName){
+    if(colorMapName !== "----") {
+        console.log("reaching here for some reason");
     function getScatterColor(data) {
         //halfway point has highest chroma, meanwhile luminance decreases linearly
         var halfway = (min+max)/2;
@@ -93,4 +95,9 @@ export function colorScatter(hue,hue2, min, max, colorMapName){
     colorscattercontainer.append(scatttersvg.node());
 
     return getScatterColor;
+}
+else{
+    document.getElementById("ScattercolorLegend")?.remove();
+    return null;
+}
 }

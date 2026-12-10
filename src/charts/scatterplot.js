@@ -131,7 +131,7 @@ ColorMapSelect.addEventListener("change", async function() {
     console.log("colorSlider1Value", colorSlider1Value);
     const colorSlider2Value = +document.getElementById("scatterColorSlider2")?.value;
     console.log("colorSlider2Value", colorSlider2Value);
-    var myColor = colorMapValue != "----" ? colorScatter(colorSlider2Value, colorSlider1Value, d3.min(data, d => d[colorMapValue]), d3.max(data, d => d[colorMapValue]), colorMapValue) : null;
+    var myColor = colorScatter(colorSlider2Value, colorSlider1Value, d3.min(data, d => d[colorMapValue]), d3.max(data, d => d[colorMapValue]), colorMapValue) ;
     const container = document.getElementById("scattermapcontainer");
     const svg = d3.create("svg").attr("width", 850).attr("height", 700).attr("class", "chart");
     console.log("data", data);
