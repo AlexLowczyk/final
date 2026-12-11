@@ -1,7 +1,7 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
  import { COLUMNS, COLUMN_MAP, CATEGORICAL_MAP } from "../constants.js";
  async function getData(distance, colorMap){
-      const response = await d3.csv("../data/games_clean.csv")
+      const response = await d3.csv("data/games_clean.csv")
       const data = response.map(d => ({
         "Name": d["name"],
         [distance]: +d[distance],

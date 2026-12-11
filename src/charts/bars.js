@@ -7,7 +7,7 @@ const height = 700;
 const margin = {top: 10, right: 100, bottom: 100, left: 100};
 
 export default function drawBars(col1, col2) {
-    d3.csv("../data/top10games.csv").then((data) => {
+    d3.csv("data/top10games.csv").then((data) => {
         const svg = d3.create("svg")
                 .attr("width", width)
                 .attr("height", height)
