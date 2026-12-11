@@ -5,7 +5,7 @@ Final Project - Steam Game Data Explorer
 
 Link: [Process Book](https://docs.google.com/document/d/14mDgaEMTsL2vn98GgLjxjhmPTemQ5FcqbSX_0GnJfPw/edit?usp=sharing)
 
-We have also included a PDF of the process book labeled "processbook.pdf" in the repository.
+We have also included a PDF of the process book labeled "CS 4804 Process Book.pdf" in the repository.
 
 ### Project Website (UPDATE THIS WITH ACTUAL LINK)
 
