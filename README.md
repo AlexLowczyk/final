@@ -9,7 +9,7 @@ We have also included a PDF of the process book labeled "processbook.pdf" in the
 
 ### Project Website (UPDATE THIS WITH ACTUAL LINK)
 
-Website Link: [Here](https://github.com/AlexLowczyk/final/edit/main/README.md) 
+Website Link: [Here](https://alexlowczyk.github.io/final/)) 
 
 ### Project Screen-Cast
 
