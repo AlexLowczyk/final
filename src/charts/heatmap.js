@@ -8,7 +8,7 @@ const width = 900 - margin.left - margin.right;
 const height = 500 - margin.top - margin.bottom;
 
 export default function drawHeatMap(isGenre) {
-    d3.json(isGenre ? "../data/correlations.json" : "../data/tagcorrelations.json").then((data) => {
+    d3.json(isGenre ? "data/correlations.json" : "data/tagcorrelations.json").then((data) => {
         Array.from(document.getElementsByClassName("heat")).map(c => c.remove())
         const svg = d3.create("svg")
                 .attr("width", width + margin.left + margin.right)
