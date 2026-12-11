@@ -7,7 +7,7 @@ Link: [Process Book](https://docs.google.com/document/d/14mDgaEMTsL2vn98GgLjxjhm
 
 We have also included a PDF of the process book labeled "CS 4804 Process Book.pdf" in the repository.
 
-### Project Website (UPDATE THIS WITH ACTUAL LINK)
+### Project Website
 
 Website Link: [Here](https://alexlowczyk.github.io/final/)
 
