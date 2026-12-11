@@ -15,21 +15,6 @@ Website Link: [Here](https://github.com/AlexLowczyk/final/edit/main/README.md)
 
 Screen-Cast Link: [Here](https://www.youtube.com/watch?v=6Nz2xE_lJvU)
 
-Outside Libraries/References
----
-
-Reference Visualization:
-- https://www.nytimes.com/interactive/2026/11/27/upshot/grand-theft-auto-comparisons.html
-
-
-Demos Referenced:
-- https://d3-graph-gallery.com/graph/heatmap_basic.html
-- https://d3-graph-gallery.com/graph/heatmap_tooltip.html
-
-
-Reference for Color Scale:
-- https://towardsdatascience.com/3-tips-to-master-your-sequential-palette-a56a46bd7853/
-
 Project Overview
 ---
 
@@ -43,4 +28,19 @@ Non-Obvious Features of our interface:
 - Once a color map is selected on the scatterplot, it can be customized with sliders similarly to the heatmap.
 - Both the data points and the line of best fit can be hovered over to gain more data.
 - Each arc on the pass sonar can be hovered over for more information.
-- At the bottom of our website, links to the Process Book, Data, and Video are present. 
+- At the bottom of our website, links to the Process Book, Data, and Video are present.
+
+References
+---
+
+Reference Visualization:
+- https://www.nytimes.com/interactive/2026/11/27/upshot/grand-theft-auto-comparisons.html
+
+
+Demos Referenced:
+- https://d3-graph-gallery.com/graph/heatmap_basic.html
+- https://d3-graph-gallery.com/graph/heatmap_tooltip.html
+
+
+Reference for Color Scale:
+- https://towardsdatascience.com/3-tips-to-master-your-sequential-palette-a56a46bd7853/
