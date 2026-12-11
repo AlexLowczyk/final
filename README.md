@@ -20,9 +20,13 @@ Outside Libraries/References
 
 Reference Visualization:
 - https://www.nytimes.com/interactive/2026/11/27/upshot/grand-theft-auto-comparisons.html
+
+
 Demos Referenced:
 - https://d3-graph-gallery.com/graph/heatmap_basic.html
 - https://d3-graph-gallery.com/graph/heatmap_tooltip.html
+
+
 Reference for Color Scale:
 - https://towardsdatascience.com/3-tips-to-master-your-sequential-palette-a56a46bd7853/
 
