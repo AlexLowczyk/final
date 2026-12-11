@@ -10,7 +10,6 @@ We have also included a PDF of the process book labeled "processbook.pdf" in the
 ### Project Website (UPDATE THIS WITH ACTUAL LINK)
 
 Website Link: [Here](https://github.com/AlexLowczyk/final/edit/main/README.md) 
-Also embed your interactive visualization and your screen-cast in your website. 
 
 ### Project Screen-Cast
 
@@ -30,7 +29,7 @@ Reference for Color Scale:
 Project Overview
 ---
 
-Any code present in this repository is our own - no libraries are included in the repo, even if we did import d3 and Python libraries from elsewhere. 
+Any code present in this repository is our own - no libraries are included in the repo, even if we did import d3 and Python libraries from elsewhere. The process book is labeled processbook.pdf, and the main data is in data/games.csv, along with multiple CSVs of the data after various operations were performed. 
 Non-Obvious Features of our interface:
 
 - "----" can be selected in the right bar on the bar chart to remove the bar, along with "None" for Size Map and Color Map on the scatterplot.
